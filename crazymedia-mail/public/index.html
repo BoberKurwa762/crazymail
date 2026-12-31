@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="CRAZY MEDIA private mail. Quiet by design.">
+  <title>CRAZY MEDIA — Private Mail</title>
+  <link rel="icon" type="image/svg+xml" href="/mark.svg">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="noise-layer" aria-hidden="true"></div>
+
+  <section id="loginView" class="auth-shell">
+    <div class="auth-orbit orbit-one"></div>
+    <div class="auth-orbit orbit-two"></div>
+    <div class="auth-card">
+      <div class="brand-lockup auth-brand">
+        <div class="brand-symbol">C<span>.</span></div>
+        <div>
+          <div class="brand-name">CRAZY MEDIA</div>
+          <div class="brand-subtitle">PRIVATE COMMUNICATIONS</div>
+        </div>
+      </div>
+      <div class="auth-kicker"><span class="status-pulse"></span> ENCRYPTED SESSION GATEWAY</div>
+      <h1 id="authTitle">Your space.<br><em>Your signal.</em></h1>
+      <p class="auth-copy" id="authCopy">A private channel for CRAZY MEDIA. Access is restricted to authorised accounts.</p>
+      <form id="loginForm" autocomplete="on">
+        <label class="field-label" for="loginEmail">EMAIL ADDRESS</label>
+        <div class="input-wrap"><span class="input-prefix">@</span><input id="loginEmail" name="email" type="email" placeholder="name@crazymedia.com" autocomplete="username" required></div>
+        <label class="field-label" for="loginPassword">PASSWORD</label>
+        <div class="input-wrap"><span class="input-prefix lock-prefix">◇</span><input id="loginPassword" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required></div>
+        <div id="loginCodeWrap" class="two-factor-wrap hidden">
+          <label class="field-label" for="loginCode">AUTHENTICATOR CODE OR RECOVERY CODE</label>
+          <div class="input-wrap"><span class="input-prefix">⌁</span><input id="loginCode" name="code" type="text" inputmode="text" autocomplete="one-time-code" placeholder="000000"></div>
+        </div>
+        <div id="loginError" class="form-error" role="alert"></div>
+        <button id="loginButton" class="button button-primary auth-submit" type="submit"><span>ENTER PRIVATE MAIL</span><span class="button-arrow">↗</span></button>
+      </form>
+      <div class="auth-bottom"><span>ACCESS IS MONITORED</span><span>CM / 001</span></div>
+    </div>
+    <div class="auth-footnote">CRAZY MEDIA <span>·</span> INTERNAL USE ONLY <span>·</span> <span id="authYear"></span></div>
+  </section>
+
+  <div id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-lockup">
+          <div class="brand-symbol small">C<span>.</span></div>
+          <div>
+            <div class="brand-name">CRAZY MEDIA</div>
+            <div class="brand-subtitle">PRIVATE MAIL</div>
+          </div>
+        </div>
+        <div class="secure-pill"><span class="status-pulse"></span> PRIVATE SYSTEM</div>
+      </div>
+      <button id="composeButton" class="button compose-button"><span class="compose-plus">＋</span> Compose message</button>
+      <div class="nav-caption">MAILBOX</div>
+      <nav id="folderNav" class="folder-nav" aria-label="Mail folders">
+        <button class="folder-link active" data-folder="INBOX"><span class="folder-icon">▤</span><span>Inbox</span><span class="folder-count" id="inboxCount"></span></button>
+        <button class="folder-link" data-folder="SENT"><span class="folder-icon">↗</span><span>Sent</span></button>
+        <button class="folder-link" data-folder="DRAFTS"><span class="folder-icon">▧</span><span>Drafts</span><span class="folder-count" id="draftCount"></span></button>
+      </nav>
+      <div class="nav-caption nav-caption-spaced">YOUR FOLDERS</div>
+      <nav id="extraFolders" class="folder-nav folder-nav-extra" aria-label="Other folders"></nav>
+      <div class="sidebar-bottom">
+        <div class="account-card">
+          <div class="account-avatar">CM</div>
+          <div class="account-meta"><div id="accountEmail">mail@crazymedia.com</div><span>AUTHORISED ACCOUNT</span></div>
+          <button id="accountMenu" class="icon-button account-menu" aria-label="Account settings">···</button>
+        </div>
+        <button id="settingsButton" class="sidebar-setting"><span>⚙</span> Security & settings</button>
+        <div class="sidebar-footer"><span>PRIVATE CHANNEL</span><span>V 1.0.0</span></div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-title"><span class="topbar-overline">CRAZY MEDIA / MAIL</span><h2 id="currentFolderTitle">Inbox</h2></div>
+        <div class="topbar-actions">
+          <div class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search this mailbox" aria-label="Search mailbox"><kbd>⌘ K</kbd></div>
+          <button id="refreshButton" class="icon-button refresh-button" aria-label="Refresh mailbox" title="Refresh">↻</button>
+          <div class="topbar-divider"></div>
+          <div class="user-indicator"><span class="user-indicator-dot"></span><span>SECURE</span></div>
+        </div>
+      </header>
+
+      <section class="mail-workspace">
+        <div class="message-list-panel">
+          <div class="list-toolbar">
+            <div><div class="list-heading" id="listHeading">All messages</div><div class="list-subheading" id="listSubheading">Your private correspondence</div></div>
+            <button id="listOptions" class="icon-button subtle-icon" aria-label="Mailbox options" title="Mailbox options">···</button>
+          </div>
+          <div id="messageList" class="message-list"><div class="loading-state"><span class="loading-ring"></span> Opening private channel…</div></div>
+          <div id="paginationControl" class="pagination-control hidden"><button id="loadOlderButton" type="button">Load older messages <span>↓</span></button></div>
+          <div class="list-footer"><span id="messageCount">—</span><span id="syncStatus">SYNC READY</span></div>
+        </div>
+        <section id="messagePanel" class="message-panel">
+          <div class="empty-message-state">
+            <div class="empty-mark">C<span>.</span></div>
+            <div class="empty-kicker">PRIVATE CHANNEL / READY</div>
+            <h3>Select a message.</h3>
+            <p>Your correspondence stays on your mail server. Select a message to open it here.</p>
+            <div class="empty-rule"><span></span><i>NO PREVIEW SELECTED</i><span></span></div>
+          </div>
+        </section>
+      </section>
+      <div class="app-watermark">CM<span> / </span>PRIVATE BY DESIGN</div>
+    </main>
+  </div>
+
+  <dialog id="composeDialog" class="modal compose-modal">
+    <form id="composeForm" class="modal-card" method="dialog">
+      <div class="modal-heading"><div><div class="modal-kicker">OUTBOUND CHANNEL</div><h3 id="composeTitle">New message</h3></div><button type="button" class="icon-button close-modal" data-close="composeDialog" aria-label="Close">×</button></div>
+      <div class="compose-fields">
+        <label class="compose-line"><span>TO</span><input id="composeTo" type="text" autocomplete="off" placeholder="recipient@example.com" required></label>
+        <label class="compose-line"><span>CC</span><input id="composeCc" type="text" autocomplete="off" placeholder="Optional"></label>
+        <label class="compose-line"><span>SUBJECT</span><input id="composeSubject" type="text" placeholder="Subject"></label>
+        <textarea id="composeBody" class="compose-body" placeholder="Write your message…" required></textarea>
+        <div class="compose-attachments"><label for="composeAttachments" class="attach-label">＋ Attach files</label><input id="composeAttachments" type="file" multiple><span id="attachmentNames">No files selected</span></div>
+      </div>
+      <div class="modal-footer"><span class="draft-status" id="draftStatus">PRIVATE DRAFT</span><div class="modal-actions"><button id="saveDraftButton" class="button button-quiet" type="button">Save draft</button><button id="sendButton" class="button button-primary" type="submit">Send message <span>↗</span></button></div></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="modal settings-modal">
+    <div class="modal-card settings-card">
+      <div class="modal-heading"><div><div class="modal-kicker">CONTROL CENTRE</div><h3>Security & settings</h3></div><button type="button" class="icon-button close-modal" data-close="settingsDialog" aria-label="Close">×</button></div>
+      <div class="settings-account"><div class="settings-avatar">CM</div><div><strong id="settingsEmail">—</strong><span>CRAZY MEDIA MAILBOX</span></div><span class="settings-state"><i></i> ACTIVE</span></div>
+      <section class="settings-section"><div class="settings-section-head"><div><div class="modal-kicker">SIGN-IN SECURITY</div><h4>Two-factor authentication</h4></div><span id="twoFactorBadge" class="security-badge">NOT ENABLED</span></div><p class="settings-description">Add a verification code from an authenticator app whenever this account signs in. Recovery codes are shown once during setup.</p>
+        <div id="twoFactorStatus" class="security-detail"><span class="security-icon">⌁</span><div><strong>Extra protection is available</strong><span>Use an authenticator app that supports standard time-based one-time passwords.</span></div></div>
+        <div id="twoFactorSetup" class="two-factor-setup hidden"><div class="qr-wrap"><img id="twoFactorQr" alt="Authenticator setup QR code"></div><div class="secret-block"><span>MANUAL SETUP KEY</span><code id="twoFactorSecret"></code><button id="copySecretButton" class="text-action" type="button">Copy setup key</button></div><label class="field-label" for="enableCode">ENTER THE 6-DIGIT AUTHENTICATOR CODE</label><div class="input-wrap"><input id="enableCode" type="text" inputmode="numeric" maxlength="6" placeholder="000000" autocomplete="one-time-code"></div><button id="enableTwoFactorButton" class="button button-primary full-button" type="button">Enable 2FA</button></div>
+        <div id="recoveryCodes" class="recovery-codes hidden"><div class="recovery-title">SAVE THESE RECOVERY CODES</div><p>Each code works once. Store them somewhere private. They will not be displayed again.</p><div id="recoveryCodeList" class="recovery-grid"></div><button id="copyRecoveryButton" class="button button-quiet full-button" type="button">Copy recovery codes</button></div>
+        <div id="disableTwoFactor" class="disable-two-factor hidden"><label class="field-label" for="disableCode">VERIFY TO TURN OFF 2FA</label><div class="input-wrap"><input id="disableCode" type="text" placeholder="Authenticator or recovery code" autocomplete="one-time-code"></div><button id="disableTwoFactorButton" class="button button-danger" type="button">Disable 2FA</button></div>
+        <div class="settings-actions"><button id="setupTwoFactorButton" class="button button-primary" type="button">Set up 2FA <span>↗</span></button></div>
+      </section>
+      <section class="settings-section password-section"><div class="modal-kicker">ACCOUNT ACCESS</div><h4>Change app password</h4><p class="settings-description">This changes your CRAZY MEDIA webmail sign-in password, not the password stored with your email host.</p><form id="passwordForm"><label class="field-label" for="currentPassword">CURRENT PASSWORD</label><div class="input-wrap"><input id="currentPassword" type="password" autocomplete="current-password" required></div><label class="field-label" for="newPassword">NEW PASSWORD · 12+ CHARACTERS</label><div class="input-wrap"><input id="newPassword" type="password" autocomplete="new-password" minlength="12" required></div><button class="button button-quiet" type="submit">Update password</button></form></section>
+      <div class="settings-bottom"><span>CRAZY MEDIA / PRIVATE MAIL</span><button id="logoutButton" class="text-action logout-action" type="button">Sign out ↗</button></div>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
